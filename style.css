@@ -1,0 +1,265 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+:root {
+  --Gradient1: #ffa399ff;
+  --Gradient2: #ff4d97ff;
+  --Blue200: #dddbffff;
+  --GrayishBlue: #848794ff;
+  --Blue850: #1d2c67ff;
+  --Blue950: #0c122cff;
+  --White: #fff;
+}
+body {
+  min-height: 100vh;
+  background-color: var(--Blue950);
+  background-image: url("images/bg-desktop.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  overflow-x: hidden;
+  font-family: "Raleway", sans-serif;
+}
+.main-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.content-container {
+  width: min(1100px, 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.fylo-info {
+  flex: 1;
+  max-width: 350px;
+  height: 16rem;
+  background-color: var(--Blue850);
+  border-radius: 15px 128px 15px 15px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3.5rem;
+}
+
+.logo {
+  width: 45%;
+}
+.storage-progress {
+  flex: 2;
+  max-width: 650px;
+  height: 14rem;
+  background-color: var(--Blue850);
+  border-radius: 15px;
+  position: relative;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.icon-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 1.3rem;
+}
+
+.icon-container .img-container {
+  background-color: var(--Blue950);
+  padding: 15px;
+  border-radius: 8px;
+  align-self: center;
+  cursor: pointer;
+  width: auto;
+}
+
+.storage-message {
+  position: absolute;
+  top: -55px;
+  right: 2rem;
+}
+
+.left {
+  font-weight: 700;
+  color: var(--Blue950);
+  font-size: 3rem;
+}
+.storage-left {
+  text-align: center;
+  position: relative;
+  background: var(--White);
+  color: var(--GrayishBlue);
+  font-size: 16px;
+  line-height: 120px;
+  width: 260px;
+  height: 100px;
+  border-radius: 15px 15px 0 15px;
+  padding: 0px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-weight: 700;
+}
+.storage-left:after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 0;
+  z-index: 1;
+  border-style: solid;
+  border-width: 0 46px 39px 0;
+  border-color: transparent var(--White) transparent transparent;
+  bottom: -36px;
+  left: 86%;
+  margin-left: -10px;
+}
+
+.used-storage {
+  padding-left: 3.5rem;
+  color: var(--White);
+  font-size: 1.3rem;
+}
+.left-in-number {
+  font-weight: 700;
+}
+
+.progress-container {
+  margin: 12px auto;
+  width: 85%;
+  text-align: center;
+}
+
+.progress2 {
+  padding: 6px;
+  border-radius: 30px;
+  background: var(--Blue950);
+}
+
+.progress-bar2 {
+  height: 18px;
+  border-radius: 30px;
+  width: 0;
+  background: linear-gradient(to right, var(--Gradient1), var(--Gradient2));
+  transition: width 0.6s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress-moved .progress-bar2 {
+  width: 85%;
+  /* animation: progressAnimation 6s ease forwards; */
+}
+
+/* @keyframes progressAnimation {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 85%;
+  }
+} */
+
+.progress-bar2::after {
+  content: "";
+  position: absolute;
+  left: 98%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  background: var(--White);
+  border-radius: 50%;
+}
+
+.storage-limits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.5rem;
+  font-weight: 700;
+  color: var(--White);
+}
+.min-limit {
+  align-self: flex-start;
+}
+.max-limit {
+  align-self: flex-end;
+}
+.attribution {
+  font-size: 16px;
+  text-align: center;
+  color: var(--GrayishBlue);
+}
+.attribution a {
+  color: var(--Blue200);
+}
+
+@media (max-width: 768px) {
+  body {
+    background-image: url(images/bg-mobile.png);
+    background-size: cover;
+  }
+  .content-container {
+    flex-direction: column;
+    margin: 2.5rem;
+    align-items: center;
+    /* justify-content: center; */
+  }
+  .fylo-info,
+  .storage-progress {
+    width: 100%;
+  }
+
+  .storage-message {
+    position: static;
+    margin: 0 auto;
+    transform: translateY(250px);
+  }
+  .storage-limits {
+    padding: 0 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .used-storage {
+    padding: 1.3rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+  .storage-left {
+    height: 60px;
+    font-size: 0.8rem;
+    border-radius: 15px;
+  }
+  .left {
+    font-size: 1.8rem;
+  }
+  .storage-left:after {
+    display: none;
+  }
+  .progress-bar2::after {
+    left: 95%;
+  }
+}
+
+@media (max-width: 376px) {
+  .storage-left {
+    width: 150px;
+  }
+}
+
+@media (min-width: 1920) {
+  .content-container {
+    align-items: center;
+  }
+}
